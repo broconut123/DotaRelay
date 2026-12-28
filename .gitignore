@@ -1,0 +1,4 @@
+__pycache__/
+relay-kde*
+*.pyc
+.venv/

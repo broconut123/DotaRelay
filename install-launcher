@@ -1,0 +1,20 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+dir="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+mkdir -p "$dir"
+cat > "$dir/dotarelay.desktop" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=DotaRelay
+Comment=Native Wayland Dota chat translator
+Exec="$PWD/run"
+Icon=$PWD/icon.png
+Categories=Game;Utility;
+Terminal=false
+Actions=Preview;
+
+[Desktop Action Preview]
+Name=Preview without connecting
+Exec="$PWD/run" --preview
+DESKTOP
